@@ -1,4 +1,5 @@
 import './App.css'
+import { Analytics } from '@vercel/analytics/react'
 
 import Nav from './sections/Nav'
 import Marquee from './sections/Marquee'
@@ -24,6 +25,7 @@ export default function App() {
       <BigQuote />
       <Signup />
       <Footer />
+      <Analytics />
     </>
   )
 }
