@@ -53,3 +53,9 @@
 .badge:hover .badgeArrow {
   transform: translateX(3px);
 }
+
+@media (max-width: 768px) {
+  .badge {
+    display: none;
+  }
+}
