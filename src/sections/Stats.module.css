@@ -45,6 +45,23 @@
   }
 }
 
+@media (max-width: 768px) {
+  .cell {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .number {
+    margin-bottom: 0.75rem;
+  }
+
+  .caption {
+    max-width: none;
+    font-size: 16px;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 480px) {
   .grid {
     grid-template-columns: 1fr;
@@ -52,9 +69,14 @@
 
   .cell {
     border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    padding: 1.125rem 1.25rem 1.375rem;
   }
 
   .cell:last-child {
     border-bottom: none;
+  }
+
+  .caption {
+    font-size: clamp(14px, 3.8vw, 16px);
   }
 }

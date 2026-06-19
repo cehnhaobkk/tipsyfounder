@@ -51,6 +51,12 @@
   --content-gutter: clamp(1.5rem, 4vw, 2.5rem);
 }
 
+@media (max-width: 768px) {
+  :root {
+    --content-gutter: 1.25rem;
+  }
+}
+
 .siteContainer {
   width: 100%;
   max-width: var(--content-max);

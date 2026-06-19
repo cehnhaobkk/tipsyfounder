@@ -100,9 +100,15 @@
     border-right: none;
     border-bottom: 0.5px solid var(--border);
     padding-right: 0;
+    padding-block: 2.5rem 1.5rem;
   }
 
   .right {
     padding-left: 0;
+    padding-block: 1.5rem 2.5rem;
+  }
+
+  .text {
+    font-size: 18px;
   }
 }

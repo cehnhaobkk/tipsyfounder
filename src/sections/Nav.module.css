@@ -55,6 +55,11 @@
 }
 
 @media (max-width: 768px) {
+  .inner {
+    min-height: 64px;
+    padding-block: 1rem;
+  }
+
   .badge {
     display: none;
   }

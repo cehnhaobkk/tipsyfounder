@@ -43,3 +43,17 @@
   width: min(100%, 421.2px);
   height: auto;
 }
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 2.5rem 1.25rem;
+  }
+
+  .attribution {
+    margin-bottom: 1.5rem;
+  }
+
+  .illustration {
+    width: min(100%, 336.96px);
+  }
+}

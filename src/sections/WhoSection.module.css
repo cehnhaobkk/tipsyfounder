@@ -61,7 +61,7 @@
 }
 
 .title {
-  font-family: var(--es-i-text-font-family, Inter, sans-serif);
+  font-family: Outfit;
   font-size: 22px;
   font-weight: 800;
   line-height: 1.4;
@@ -80,6 +80,16 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 2.5rem;
+  }
+
+  .headline {
+    margin-bottom: 1.75rem;
   }
 }
 
