@@ -1,0 +1,110 @@
+# Tipsyfounder — Cursor Project Rules
+
+## Project
+Coming soon / lead collection site for Tipsyfounder — a bi-weekly founder social event in Bangkok held at a craft taproom.
+
+## Stack
+- React + Vite
+- Plain CSS (no Tailwind) — use CSS variables from the design system below
+- Supabase for lead collection (name, email, what_building, referral_source)
+- No component library — build everything from scratch
+
+## Design system
+
+### Colors
+--bg: #0D0D0D
+--cream: #F0EEE8
+--amber: #E8A020
+--amber-light: #F5C060
+--amber-dim: rgba(232,160,32,0.12)
+--muted: #555250
+--muted-light: #8A8680
+--border: rgba(240,238,232,0.08)
+
+### Typography
+--display: 'Outfit', sans-serif  → headlines, eyebrows, labels, buttons, nav
+--body: 'DM Sans', sans-serif    → body copy, form inputs, descriptions
+
+Font weights:
+- Outfit: 300 (display thin), 400 (regular), 500 (medium), 600 (semibold)
+- DM Sans: 300, 400, 500
+
+Google Fonts import:
+https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap
+
+### Spacing
+Use rem for section padding (2.5rem, 4rem, 5rem)
+Use px for component-internal gaps (8px, 12px, 16px)
+
+### Border radius
+- Buttons, pills, badges: border-radius 100px
+- Cards, form wrap: border-radius 16px
+- Inputs: border-radius 8px
+
+### Borders
+Always 0.5px solid var(--border)
+
+## Logo
+The logo is an SVG wordmark at /src/assets/logo.svg
+- viewBox="0 0 1113.98 163.38"
+- Always render with fill="currentColor" so it inherits color from parent
+- Nav size: width 170px
+- Footer size: width 130px
+- On dark bg, parent color should be var(--cream)
+
+## Component conventions
+- Functional components only
+- No TypeScript (plain JS)
+- CSS modules per component: ComponentName.module.css
+- No inline styles except for truly one-off overrides
+- All section components live in /src/sections/
+- Shared UI (Button, Badge, Input) live in /src/components/
+
+## Supabase
+- Client initialized in /src/lib/supabase.js
+- Table name: leads
+- Columns: id, created_at, name, email, what_building, referral_source
+- Use environment variables: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+- Never hardcode keys
+
+## File structure
+src/
+  assets/
+    logo.svg
+  components/
+    Button.jsx + Button.module.css
+    Badge.jsx + Badge.module.css
+    Input.jsx + Input.module.css
+  sections/
+    Nav.jsx + Nav.module.css
+    Marquee.jsx + Marquee.module.css
+    Hero.jsx + Hero.module.css
+    Stats.jsx + Stats.module.css
+    About.jsx + About.module.css
+    WhoSection.jsx + WhoSection.module.css
+    Rules.jsx + Rules.module.css
+    BigQuote.jsx + BigQuote.module.css
+    Signup.jsx + Signup.module.css
+    Footer.jsx + Footer.module.css
+  lib/
+    supabase.js
+  App.jsx
+  App.css (global styles + CSS variables only)
+  main.jsx
+
+## Writing style in code
+- Comments only where logic is non-obvious
+- Prefer clarity over cleverness
+- Section components are self-contained — each imports its own CSS module
+- No prop drilling beyond 1 level — lift state to App.jsx if needed
+
+## What this site does
+1. Explains what Tipsyfounder is
+2. Collects name + email (+ optional fields) from interested founders
+3. Shows a live-ish counter of signups (seeded at 47, increments on submit)
+4. Confirms signup with a success state inside the form card
+5. No routing needed — single page
+
+## Tone
+Warm, direct, a little witty. Not corporate. Not hustle-bro.
+Brand voice: "Most great ideas started somewhere tipsy."

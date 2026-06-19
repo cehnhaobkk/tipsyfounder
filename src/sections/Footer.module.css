@@ -1,0 +1,108 @@
+.footer {
+  padding-block: 4rem 2.5rem;
+  background: #000;
+  --cream: var(--text-on-dark, #F0EEE8);
+  --muted-light: var(--text-muted-light);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: 3rem 4rem;
+  align-items: start;
+  margin-bottom: 5rem;
+}
+
+.tagline {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  max-width: 18em;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  min-width: 10rem;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.navLink {
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--cream);
+  transition: opacity 0.2s ease;
+}
+
+.navLink:hover {
+  opacity: 0.65;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.socialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cream);
+  transition: opacity 0.2s ease;
+}
+
+.socialLink:hover {
+  opacity: 0.65;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.logoWrap {
+  color: var(--cream);
+  line-height: 0;
+}
+
+.logoWrap :global(svg) {
+  width: 330px;
+  height: auto;
+  display: block;
+}
+
+.copyright {
+  font-family: var(--body);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted-light);
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .logoWrap :global(svg) {
+    width: min(330px, 100%);
+  }
+}

@@ -1,0 +1,128 @@
+.about {
+  background: var(--pink-section);
+  --cream: var(--text-dark);
+  --muted-light: var(--text-muted-dark);
+  --border: var(--border-dark);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.left,
+.right {
+  padding-block: 4rem calc(4rem + 20px);
+}
+
+.left {
+  border-right: 0.5px solid var(--border);
+  padding-right: 2.5rem;
+}
+
+.right {
+  padding-left: 2.5rem;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fff;
+  margin-bottom: 1.25rem;
+}
+
+.headline {
+  font-family: var(--es-i-header-font-family, Sebenta, serif);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.1vw, 2.875rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.headlineAccent {
+  font-style: italic;
+}
+
+.body {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+}
+
+.quote {
+  font-family: var(--display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-dark);
+  border-left: 2px solid var(--text-dark);
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+.step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.stepNum {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  color: rgba(13, 13, 13, 1);
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.stepTitle {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: rgba(13, 13, 13, 1);
+  margin-bottom: 4px;
+}
+
+.stepDesc {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-dark);
+}
+
+@media (max-width: 780px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .left {
+    border-right: none;
+    border-bottom: 0.5px solid var(--border);
+    padding-right: 0;
+  }
+
+  .right {
+    padding-left: 0;
+  }
+}
