@@ -1,7 +1,7 @@
 .section {
   text-align: center;
   padding-block: clamp(4rem, 6vw, 5.5rem) 20px;
-  background: #F8F5E5;
+  background: var(--yellow-section);
   --cream: var(--text-dark);
   --muted-light: var(--text-muted-dark);
 }
