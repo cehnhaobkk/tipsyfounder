@@ -18,6 +18,20 @@ export async function submitSignupToAirtable(
 ) {
   const { apiKey, baseId, tableName } = getAirtableConfig(env)
 
+  const fields = {
+    Name: name,
+    Email: email,
+    'Submitted At': new Date().toISOString(),
+  }
+
+  if (building?.trim()) {
+    fields['What are you building?'] = building.trim()
+  }
+
+  if (referral?.trim()) {
+    fields['How did you hear about us?'] = referral.trim()
+  }
+
   const response = await fetch(
     `${AIRTABLE_API_URL}/${baseId}/${encodeURIComponent(tableName)}`,
     {
@@ -27,17 +41,7 @@ export async function submitSignupToAirtable(
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        records: [
-          {
-            fields: {
-              Name: name,
-              Email: email,
-              'What are you building?': building || '',
-              'How did you hear about us?': referral || '',
-              'Submitted At': new Date().toISOString(),
-            },
-          },
-        ],
+        records: [{ fields }],
       }),
     }
   )
